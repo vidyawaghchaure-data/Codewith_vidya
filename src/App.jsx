@@ -850,7 +850,7 @@ function App() {
               <div className="contact-panel reveal delay-1">
 
                 <a
-                  href="mailto:your-email@example.com"
+                  href="mailto:codewithvidya14@gmail.com"
                   className="contact-email"
                 >
                   Let's start a conversation
