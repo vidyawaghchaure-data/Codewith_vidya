@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./index.css";
 import "./enhance.css";
 import Scrapbook from "./Scrapbook.jsx";
+import { Services, Pricing, Testimonials, Enquiry } from "./Extras.jsx";
 
 const techList = [
   "Python", "React", "Flask", "SQL", "MySQL", "Power BI",
@@ -812,7 +813,8 @@ function App() {
           </div>
         </div>
 
-        <Scrapbook />
+        <Scrapbook afterWork={<><Services /><Pricing /></>} />
+        <Testimonials />
 
         <section
           id="contact"
@@ -849,13 +851,7 @@ function App() {
 
               <div className="contact-panel reveal delay-1">
 
-                <a
-                  href="mailto:codewithvidya14@gmail.com"
-                  className="contact-email"
-                >
-                  Let's start a conversation
-                  <span>↗</span>
-                </a>
+                <Enquiry />
 
                 <div className="contact-details">
 

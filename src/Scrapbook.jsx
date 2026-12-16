@@ -26,10 +26,10 @@ const toolkit = [
 ];
 
 const steps = [
-  ["Discuss", "Share your idea, goal and users. We agree on a clear scope."],
-  ["Design", "I plan structure and interface, and share it for feedback."],
-  ["Build", "Clean code delivered in small steps you can review."],
-  ["Deliver", "Launch, handover and support so it keeps working."],
+  ["Discussion", "Understanding the client's requirement."],
+  ["Planning & Design", "Deciding the design and features of the project."],
+  ["Development", "Coding, testing and revisions."],
+  ["Delivery", "Final project and deployment."],
 ];
 
 const Squiggle = () => (
@@ -46,7 +46,7 @@ function Visual({ tag }) {
   return <div className="vis vis-ai"><em /><u /></div>;
 }
 
-export default function Scrapbook() {
+export default function Scrapbook({ afterWork }) {
   const [filter, setFilter] = useState("All");
   const [user, setUser] = useState(getSession);
   const [auth, setAuth] = useState({ open: false, link: "" });
@@ -80,7 +80,7 @@ export default function Scrapbook() {
       </section>
 
       {/* NICHE & TOOLKIT */}
-      <section id="services" className="sb sb-dark">
+      <section id="specialities" className="sb sb-dark">
         <div className="sb-wrap">
           <h2 className="sb-title reveal"><span className="script">My Niche &amp;</span><span className="big">SPECIALITIES</span></h2>
           <div className="sb-niche">
@@ -159,10 +159,12 @@ export default function Scrapbook() {
         </div>
       </section>
 
+      {afterWork}
+
       {/* HOW IT WORKS */}
       <section id="process" className="sb sb-dark">
         <div className="sb-wrap">
-          <h2 className="sb-title reveal"><span className="script">How it</span><span className="big">WORKS</span></h2>
+          <h2 className="sb-title reveal"><span className="script">My Working</span><span className="big">PROCESS</span></h2>
           <div className="steps-sb">
             {steps.map(([t, d], i) => (
               <div key={t} className="step-sb reveal" style={{ transitionDelay: `${i * 0.12}s` }}>
