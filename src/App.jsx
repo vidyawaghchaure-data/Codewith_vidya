@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import "./index.css";
 import "./enhance.css";
 import Scrapbook from "./Scrapbook.jsx";
-import { Services, Pricing, Testimonials, Enquiry } from "./Extras.jsx";
+import { Services, Pricing, Testimonials } from "./Extras.jsx";
+import Enquiry from "./Enquiry.jsx";
 
 const techList = [
   "Python", "React", "Flask", "SQL", "MySQL", "Power BI",
@@ -816,74 +817,7 @@ function App() {
         <Scrapbook afterWork={<><Services /><Pricing /></>} />
         <Testimonials />
 
-        <section
-          id="contact"
-          className="contact-section"
-        >
-
-          <div className="section-shell">
-
-            <div className="contact-grid">
-
-              <div className="contact-copy reveal">
-
-                <div className="section-kicker">
-                  <span>05</span>
-                  CONTACT
-                </div>
-
-                <h2>
-                  Have an idea?
-                  <em>
-                    Let's build it.
-                  </em>
-                </h2>
-
-                <p>
-                  Whether it's a website,
-                  dashboard, AI project or
-                  database-driven system,
-                  I'm always open to building
-                  something meaningful.
-                </p>
-
-              </div>
-
-              <div className="contact-panel reveal delay-1">
-
-                <Enquiry />
-
-                <div className="contact-details">
-
-                  <div>
-                    <span>
-                      BASED IN
-                    </span>
-
-                    <strong>
-                      Maharashtra, India
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>
-                      FOCUS
-                    </span>
-
-                    <strong>
-                      Development · Data · AI
-                    </strong>
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
+        <Enquiry />
 
       </main>
 

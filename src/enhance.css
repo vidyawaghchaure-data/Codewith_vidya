@@ -349,3 +349,68 @@ button.proj-link{background:transparent;cursor:pointer;font-family:inherit}
 
 @media (max-width:1000px){.x-cards{grid-template-columns:repeat(2,1fr)}.x-prices{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.x-cards,.x-prices,.x-row{grid-template-columns:1fr}.x-table td:first-child{width:auto}.x-form{padding:22px}.x-plan:nth-child(n){transform:none}}
+
+/* =========================================================
+   ENQUIRY (multi-step, animated)
+========================================================= */
+.enq{overflow:hidden}
+.enq-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.3;pointer-events:none;animation:orbDrift 14s ease-in-out infinite alternate}
+.enq-orb.o1{width:380px;height:380px;top:-80px;left:-100px;background:var(--pale-green)}
+.enq-orb.o2{width:320px;height:320px;bottom:-80px;right:-60px;background:var(--medium-olive);animation-delay:-6s}
+@keyframes orbDrift{to{transform:translate(70px,40px) scale(1.15)}}
+.enq-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+.enq-left .script{color:var(--pale-green)}
+.enq-left .big{font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.02;color:var(--off-white);margin:6px 0 20px}
+.enq-left p{max-width:30em;opacity:.8;font-size:1.05rem}
+.enq-cards{display:grid;gap:14px;margin-top:32px}
+.enq-link{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1.5px dashed rgba(243,244,240,.4);border-radius:16px;transition:transform .35s var(--ease),background .3s}
+a.enq-link:hover{transform:translateX(8px);background:rgba(243,244,240,.1)}
+.enq-ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--pale-green);color:var(--deep-olive);font-weight:800;font-size:.8rem;transition:transform .6s var(--ease)}
+a.enq-link:hover .enq-ico{transform:rotate(360deg)}
+.enq-link small{display:block;opacity:.65;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.enq-link b{font-size:.98rem;word-break:break-all}
+
+.enq-card{position:relative;display:flex;flex-direction:column;min-height:540px;padding:46px 34px 30px;background:#fff;color:var(--text);box-shadow:0 30px 70px rgba(0,0,0,.35);transform:rotate(1deg)}
+.enq-form{display:flex;flex-direction:column;flex:1}
+.enq-body{flex:1;overflow:hidden}
+.enq-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:30px}
+.enq-steps::before,.enq-steps::after{content:"";position:absolute;top:15px;left:16px;height:3px}
+.enq-steps::before{right:16px;background:var(--line)}
+.enq-steps::after{background:var(--deep-olive);width:calc((100% - 32px)*var(--p));transition:width .6s var(--ease)}
+.enq-step{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--muted);transition:color .3s}
+.enq-step.on{color:var(--deep-olive)}
+.enq-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--line);font-family:"Anton",sans-serif;font-size:.9rem;transition:all .4s var(--ease)}
+.enq-step.on .enq-dot{background:var(--deep-olive);border-color:var(--deep-olive);color:var(--off-white);transform:scale(1.12)}
+.enq-h{font-family:"Anton",sans-serif;font-weight:400;font-size:1.8rem;color:var(--deep-olive);margin:0 0 4px}
+.enq-sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.enq-label{margin:20px 0 10px;font-size:.8rem;font-weight:700;color:var(--deep-olive)}
+.enq-fields{display:grid;gap:14px}
+.enq-card label{display:grid;gap:6px;font-size:.8rem;font-weight:700;color:var(--deep-olive)}
+.enq-card input,.enq-card textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--off-white);color:var(--text);font:inherit;font-weight:400;resize:vertical;transition:border-color .25s,box-shadow .25s}
+.enq-card input:focus,.enq-card textarea:focus{outline:none;border-color:var(--deep-olive);box-shadow:0 0 0 4px rgba(175,187,166,.45)}
+.enq-count{text-align:right;font-size:.75rem;color:var(--muted);margin-top:-8px}
+.enq-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.enq-chips{display:flex;flex-wrap:wrap;gap:10px}
+.enq-chip{padding:9px 16px;border:2px solid var(--deep-olive);border-radius:99px;background:transparent;color:var(--deep-olive);font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s var(--ease)}
+.enq-chip:hover{transform:translateY(-3px) rotate(-2deg)}
+.enq-chip[aria-pressed="true"]{background:var(--deep-olive);color:var(--off-white);box-shadow:3px 3px 0 var(--pale-green);transform:scale(1.04)}
+.enq-error{margin-top:12px;color:#a3382c;font-weight:600;font-size:.85rem;animation:enqShake .4s}
+@keyframes enqShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.enq-actions{display:flex;gap:12px;align-items:center;padding-top:22px}
+.enq-back{padding:13px 22px;border:2px solid var(--deep-olive);border-radius:10px;background:none;color:var(--deep-olive);font-weight:700;cursor:pointer;transition:all .3s var(--ease)}
+.enq-back:hover{background:var(--deep-olive);color:var(--off-white)}
+.enq-actions .primary-button{flex:1;justify-content:center}
+.enq-actions .primary-button:disabled{opacity:.6;cursor:wait}
+
+.enq-done{position:relative;margin:auto;text-align:center}
+.enq-done .script{color:var(--medium-olive)}
+.enq-check{display:block;width:96px;height:96px;margin:0 auto 14px;fill:none;stroke:var(--deep-olive);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.enq-check circle{stroke-dasharray:283;stroke-dashoffset:283;animation:enqDraw .9s var(--ease) forwards}
+.enq-check path{stroke-dasharray:70;stroke-dashoffset:70;animation:enqDraw .5s var(--ease) .6s forwards}
+@keyframes enqDraw{to{stroke-dashoffset:0}}
+.enq-conf{position:absolute;left:50%;top:46px;width:0;height:0}
+.enq-conf i{position:absolute;width:9px;height:14px;background:var(--c);opacity:0;animation:enqConf 1.5s var(--ease) .6s forwards}
+@keyframes enqConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+@media (max-width:900px){.enq-grid{grid-template-columns:1fr;gap:44px}.enq-card{transform:none;padding:42px 22px 24px}}
+@media (prefers-reduced-motion:reduce){.enq-orb,.enq-conf i,.enq-error{animation:none}.enq-check circle,.enq-check path{animation:none;stroke-dashoffset:0}}
