@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://codewith-vidya.vercel.app/sitemap.xml

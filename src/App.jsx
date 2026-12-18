@@ -635,11 +635,12 @@ function App() {
       =================================================== */}
 
       <div className={`loader ${loaded ? "done" : ""}`}>
-        <div className="loader-text">
-          <span>Code</span>WithVidya
-        </div>
-        <div className="loader-bar" />
+      <img className="loader-logo" src="/logo.jpg" alt="Vidya logo" />
+       <div className="loader-text">
+       <span>Codewith</span>_Vidya
       </div>
+      <div className="loader-bar" />
+       </div>
 
       <div ref={progressRef} className="scroll-progress" />
 

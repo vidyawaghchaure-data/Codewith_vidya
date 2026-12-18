@@ -108,13 +108,7 @@ export default function Scrapbook({ afterWork }) {
       <section id="work" className="sb sb-light">
         <div className="sb-wrap">
           <h2 className="sb-title dark reveal"><span className="script">Selected</span><span className="big">WORK</span></h2>
-          <div className="auth-bar">
-            {user ? (
-              <>Logged in as <b>{user.name}</b> <button onClick={() => { logout(); setUser(null); }}>Logout</button></>
-            ) : (
-              <>Login to view project links <button onClick={() => setAuth({ open: true, link: "" })}>Login / Register</button></>
-            )}
-          </div>
+          
           <div className="tabs-sb">
             {["All", "AI", "Data", "Web"].map((f) => (
               <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{f}</button>
