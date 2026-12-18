@@ -38,7 +38,13 @@ export function Services() {
         <div className="x-hero reveal">
           <span className="script">My Services</span>
           <h2 className="big">TURNING YOUR IDEAS INTO DIGITAL SOLUTIONS.</h2>
-          <p>From websites to custom software solutions, I help individuals and businesses build their digital presence with creative and reliable technology.</p>
+          <p> <p>
+  CodeWithVidya offers professional website development, custom web
+  applications, Python programming, SQL and MySQL database solutions,
+  data analytics dashboards, UI/UX design and digital branding services.
+  I help students, individuals and businesses turn their ideas into
+  practical digital solutions.
+</p></p>
           <div className="x-btns">
             <a href="#service-list" className="primary-button">Explore Services <span>↓</span></a>
             <a href="#contact" className="text-button">Let's Discuss Your Project <span>↗</span></a>
