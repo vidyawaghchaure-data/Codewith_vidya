@@ -1,5 +1,4 @@
 import { useState } from "react";
-import AuthModal, { getSession, logout } from "./Auth.jsx";
 
 const projects = [
   { name: "PixelProof", tag: "AI", link:"https://github.com/vidyawaghchaure-data/PixelProof-AI",  summary: "Detects AI-generated and manipulated images and explains the result in plain language.", stack: ["Python", "Flask", "Computer Vision"] },
@@ -32,12 +31,6 @@ const steps = [
   ["Delivery", "Final project and deployment."],
 ];
 
-const Squiggle = () => (
-  <svg className="squiggle" viewBox="0 0 220 14" aria-hidden="true">
-    <path d="M2 8 Q 14 0 27 8 T 52 8 T 77 8 T 102 8 T 127 8 T 152 8 T 177 8 T 218 8" />
-  </svg>
-);
-
 function Visual({ tag }) {
   if (tag === "Data")
     return <div className="vis vis-data">{[40, 70, 55, 90, 65, 80].map((h, i) => <i key={i} style={{ "--h": `${h}%`, "--d": `${i * 0.1}s` }} />)}</div>;
@@ -48,35 +41,40 @@ function Visual({ tag }) {
 
 export default function Scrapbook({ afterWork }) {
   const [filter, setFilter] = useState("All");
-  const [user, setUser] = useState(getSession);
-  const [auth, setAuth] = useState({ open: false, link: "" });
-  const openProject = (link) => {
-    if (user) window.open(link, "_blank", "noopener,noreferrer");
-    else setAuth({ open: true, link });
-  };
   const shown = filter === "All" ? projects : projects.filter((p) => p.tag === filter);
 
   return (
     <>
-      {/* WHO AM I */}
-      <section id="about" className="sb sb-light">
-        <div className="sb-wrap sb-who">
-          <div className="sb-photos reveal">
-            <figure className="polaroid p-main" style={{ cursor: "pointer" }} onClick={() => window.open(PHOTO_LINK, "_blank")}>
-              <span className="tape" /><img src="/profile.jpeg" alt="Vidya Waghchaure - CodeWithVidya developer" /><figcaption>hello, I'm Vidya!</figcaption>
-            </figure>
-            <div className="note n-1">Python • SQL • React</div>
-            <div className="stamp s-1"><b>10+</b>projects</div>
-            <div className="stamp s-2"><b>05</b>services</div>
-          </div>
-          <div className="sb-text reveal delay-1">
-            <h2><span className="big">WHO</span><span className="script">am I</span></h2>
-            <Squiggle />
-            <p>I'm Vidya Waghchaure, a computer engineering student and aspiring developer
-  passionate about web development, data analytics, database management
-  and AI-powered applications.</p>
-            <p>I care about the details between an idea and the person using it: clear interfaces, clean data and code that is easy to maintain.</p>
+      {/* WHO AM I (freeform magazine layout) */}
+      <section id="about" className="ab">
+        <div className="ab-stage reveal">
+          <div className="ab-panel">
+            <span className="ab-tag">coding ideas, building solutions</span>
+            <h2 className="ab-name">VIDYA<br />WAGHCHAURE</h2>
+            <p className="ab-role">DEVELOPER</p>
+            <i className="ab-line" />
+            <p className="ab-sub">Web Development / Data / AI</p>
+            <p className="ab-text">I'm Vidya Waghchaure, a computer engineering student and aspiring developer passionate about web development, data analytics, database management and AI-powered applications.</p>
+            <p className="ab-text">I care about the details between an idea and the person using it: clear interfaces, clean data and code that is easy to maintain.</p>
             <a href="#contact" className="primary-button">Let's work together <span>↗</span></a>
+
+            <svg className="ab-stamp" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+              <circle cx="60" cy="60" r="57" /><circle cx="60" cy="60" r="29" />
+              <text><textPath href="#stampPath">CODE OVER COMPLEXITY • ALWAYS LEARNING • </textPath></text>
+              <text x="60" y="66" textAnchor="middle" className="stamp-mid">{"</>"}</text>
+            </svg>
+          </div>
+
+          <img className="ab-photo" src="/profile.png" alt="Vidya Waghchaure - CodeWithVidya developer" onClick={() => window.open(PHOTO_LINK, "_blank")} />
+
+          <div className="ab-paper"><span className="tape" />Clean code<br />shapes<br />everything</div>
+
+          <div className="ab-film" aria-hidden="true">
+            <b className="ab-film-text">CODEWITHVIDYA · 400</b>
+            <div className="ab-frame"><Visual tag="Data" /></div>
+            <div className="ab-frame"><Visual tag="Web" /></div>
+            <div className="ab-frame"><Visual tag="AI" /></div>
           </div>
         </div>
       </section>
@@ -92,7 +90,7 @@ export default function Scrapbook({ afterWork }) {
                 <defs><path id="circ" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0" /></defs>
                 <text><textPath href="#circ">CREATIVE TOOLKIT • WEB • DATA • AI • CODE • </textPath></text>
               </svg>
-              <img src="/vidya-cutout.png" alt="Vidya Waghchaure - Computer Engineering and Technology" />
+              <img src="/profile.png" alt="Vidya Waghchaure - Computer Engineering and Technology" />
             </div>
             <div className="pill-col reveal delay-2">{pills.right.map((t, i) => <span key={t} className="sticker" style={{ "--r": `${i % 2 ? -3 : 3}deg`, "--d": `${i * 0.4 + 0.2}s` }}>{t}</span>)}</div>
           </div>
@@ -110,7 +108,7 @@ export default function Scrapbook({ afterWork }) {
       <section id="work" className="sb sb-light">
         <div className="sb-wrap">
           <h2 className="sb-title dark reveal"><span className="script">Selected</span><span className="big">WORK</span></h2>
-          
+
           <div className="tabs-sb">
             {["All", "AI", "Data", "Web"].map((f) => (
               <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{f}</button>
@@ -127,19 +125,10 @@ export default function Scrapbook({ afterWork }) {
                 <p>{p.summary}</p>
                 <div className="chips-sb">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
                 {p.link && (
-                <a
-                   href={p.link}
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   className="proj-link"
-                   onClick={(e) => {
-                   e.preventDefault();
-                   openProject(p.link);
-                  }}
-                  >
-                   View project ↗
-                    </a>
-                   )}
+                  <a className="proj-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                    View project ↗
+                  </a>
+                )}
                 {p.forSale && (
                   <a
                     className="buy-btn"
@@ -183,12 +172,6 @@ export default function Scrapbook({ afterWork }) {
           </div>
         </div>
       </section>
-      <AuthModal
-        open={auth.open}
-        link={auth.link}
-        onClose={() => setAuth({ open: false, link: "" })}
-        onAuthed={setUser}
-      />
     </>
   );
 }
