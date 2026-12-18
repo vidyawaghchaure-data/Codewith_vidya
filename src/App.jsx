@@ -588,7 +588,7 @@ function App() {
   ======================================================= */
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 1500);
+    const timer = setTimeout(() => setLoaded(true), 6000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -635,7 +635,7 @@ function App() {
       =================================================== */}
 
       <div className={`loader ${loaded ? "done" : ""}`}>
-      <img className="loader-logo" src="/logo.jpg" alt="Vidya logo" />
+      <img className="loader-logo" src="/logo.png" alt="CodeWithVidya logo" />
        <div className="loader-text">
        <span>Codewith</span>_Vidya
       </div>
@@ -753,7 +753,7 @@ function App() {
 
           <div className="hero2-script">Vidya's</div>
 
-          <h1 className="hero2-word" aria-label="CodeWithVidya">
+          <h1 className="hero2-word" aria-label="CodeWithVidya - Vidya Waghchaure Developer Portfolio">
             {"CODEWITHVIDYA".split("").map((ch, i) => (
               <span key={i} style={{ animationDelay: `${1.5 + i * 0.05}s` }}>{ch}</span>
             ))}
@@ -765,7 +765,7 @@ function App() {
             <span>AI</span>
           </div>
 
-          <img className="hero2-cutout" src="/vidya-cutout.png" alt="Vidya" />
+          <img className="hero2-cutout" src="/vidya-cutout.png" alt="Vidya Waghchaure - CodeWithVidya developer portfolio" />
 
           {["Python", "SQL", "React", "Power BI", "AI / ML"].map((t, i) => (
             <div key={t} className={`hero2-chip chip-${i + 1}`}>{t}</div>
@@ -774,7 +774,11 @@ function App() {
           <div className="hero2-bottom">
             <p>
               Computer engineering student turning ideas into
-              clean, fast and thoughtful digital products.
+              clean, fast and thoughtful digital products. I am Vidya Waghchaure, a computer engineering
+  student and developer passionate about web
+  development, data analytics, database systems
+  and AI-powered applications. Explore my projects,
+  technical skills and digital development services.
             </p>
             <div className="hero2-actions">
               <a href="#work" className="primary-button">Explore my work <span>↓</span></a>

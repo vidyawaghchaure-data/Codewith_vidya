@@ -63,7 +63,7 @@ export default function Scrapbook({ afterWork }) {
         <div className="sb-wrap sb-who">
           <div className="sb-photos reveal">
             <figure className="polaroid p-main" style={{ cursor: "pointer" }} onClick={() => window.open(PHOTO_LINK, "_blank")}>
-              <span className="tape" /><img src="/profile.jpeg" alt="Vidya" /><figcaption>hello, I'm Vidya!</figcaption>
+              <span className="tape" /><img src="/profile.jpeg" alt="Vidya Waghchaure - CodeWithVidya developer" /><figcaption>hello, I'm Vidya!</figcaption>
             </figure>
             <div className="note n-1">Python • SQL • React</div>
             <div className="stamp s-1"><b>10+</b>projects</div>
@@ -72,7 +72,9 @@ export default function Scrapbook({ afterWork }) {
           <div className="sb-text reveal delay-1">
             <h2><span className="big">WHO</span><span className="script">am I</span></h2>
             <Squiggle />
-            <p>I'm Vidya, a computer engineering student who loves turning ideas into working digital products through development, data, databases and AI.</p>
+            <p>I'm Vidya Waghchaure, a computer engineering student and aspiring developer
+  passionate about web development, data analytics, database management
+  and AI-powered applications.</p>
             <p>I care about the details between an idea and the person using it: clear interfaces, clean data and code that is easy to maintain.</p>
             <a href="#contact" className="primary-button">Let's work together <span>↗</span></a>
           </div>
@@ -90,7 +92,7 @@ export default function Scrapbook({ afterWork }) {
                 <defs><path id="circ" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0" /></defs>
                 <text><textPath href="#circ">CREATIVE TOOLKIT • WEB • DATA • AI • CODE • </textPath></text>
               </svg>
-              <img src="/vidya-cutout.png" alt="Vidya" />
+              <img src="/vidya-cutout.png" alt="Vidya Waghchaure - Computer Engineering and Technology" />
             </div>
             <div className="pill-col reveal delay-2">{pills.right.map((t, i) => <span key={t} className="sticker" style={{ "--r": `${i % 2 ? -3 : 3}deg`, "--d": `${i * 0.4 + 0.2}s` }}>{t}</span>)}</div>
           </div>
@@ -124,7 +126,20 @@ export default function Scrapbook({ afterWork }) {
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
                 <div className="chips-sb">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
-                {p.link && <button type="button" className="proj-link" onClick={() => openProject(p.link)}>View project ↗</button>}
+                {p.link && (
+                <a
+                   href={p.link}
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="proj-link"
+                   onClick={(e) => {
+                   e.preventDefault();
+                   openProject(p.link);
+                  }}
+                  >
+                   View project ↗
+                    </a>
+                   )}
                 {p.forSale && (
                   <a
                     className="buy-btn"
